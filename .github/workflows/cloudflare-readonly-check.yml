@@ -42,15 +42,42 @@ jobs:
           if not isinstance(result, dict) or result.get("status") != "active":
               sys.exit("API token is not active")
           print("PASS: user API token is active")
-          if account:
-              if not re.fullmatch(r"[a-fA-F0-9]{32}", account):
-                  sys.exit("Invalid account ID format")
-              scripts = read("/accounts/" + account + "/workers/scripts")
-              if not isinstance(scripts, list) or not any(item.get("id") == "ukrainian-winter-music" for item in scripts):
-                  sys.exit("Target Worker not found")
-              print("PASS: target Worker is accessible with read permissions")
-          else:
-              print("SKIP: account ID not configured; Worker permission not yet verified")
+          if not re.fullmatch(r"[a-fA-F0-9]{32}", account):
+              sys.exit("Missing or invalid CLOUDFLARE_ACCOUNT_ID")
+          scripts = read("/accounts/" + account + "/workers/scripts")
+          if not isinstance(scripts, list) or not any(item.get("id") == "ukrainian-winter-music" for item in scripts):
+              sys.exit("Target Worker not found")
+          print("PASS: target Worker is accessible with read permissions")
+          from datetime import datetime, timedelta, timezone
+          end = datetime.now(timezone.utc)
+          start = end - timedelta(hours=24)
+          iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
+          query = """query UserWorkerMetrics($accountTag: string!, $scriptName: string!, $start: Time!, $end: Time!) {
+            viewer { accounts(filter: {accountTag: $accountTag}) {
+              workersInvocationsAdaptive(limit: 1, filter: {scriptName: $scriptName, datetime_geq: $start, datetime_leq: $end}) {
+                sum { requests errors }
+              }
+            } }
+          }"""
+          payload = json.dumps({"query": query, "variables": {"accountTag": account, "scriptName": "ukrainian-winter-music", "start": iso(start), "end": iso(end)}}).encode()
+          req = urllib.request.Request("https://api.cloudflare.com/client/v4/graphql", data=payload, headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  data = json.load(response)
+          except urllib.error.HTTPError as exc:
+              sys.exit("Analytics HTTP " + str(exc.code))
+          except Exception:
+              sys.exit("Analytics connection failed")
+          if data.get("errors"):
+              sys.exit("Analytics query rejected; check permission and dataset availability")
+          try:
+              records = data["data"]["viewer"]["accounts"]
+              assert len(records) == 1
+              rows = records[0]["workersInvocationsAdaptive"]
+              assert isinstance(rows, list)
+          except (KeyError, TypeError, AssertionError):
+              sys.exit("Analytics response incomplete")
+          print("PASS: Workers Analytics API read query accepted; traffic counts withheld from public logs")
           PY
       - name: Check public site
         run: |
