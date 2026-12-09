@@ -78,6 +78,38 @@ jobs:
           except (KeyError, TypeError, AssertionError):
               sys.exit("Analytics response incomplete")
           print("PASS: Workers Analytics API read query accepted; traffic counts withheld from public logs")
+          host = "ukrainian-winter-music.shvydiukadv.workers.dev"
+          try:
+              with urllib.request.urlopen("https://" + host + "/", timeout=15) as response:
+                  html = response.read(250000).decode("utf-8")
+              if "https://static.cloudflareinsights.com/beacon.min.js" not in html or "7de83b8b870a4cdc9b0c8601578b0f4c" not in html:
+                  sys.exit("LIVE_BEACON_NOT_FOUND")
+              print("PASS: correct Web Analytics beacon is present on live website")
+          except Exception:
+              sys.exit("Live HTML check failed")
+          query = """query WebAnalytics($accountTag: string!, $host: string!, $start: Time!, $end: Time!) {
+            viewer { accounts(filter: {accountTag: $accountTag}) {
+              rumPageloadEventsAdaptiveGroups(limit: 1, filter: {requestHost: $host, datetime_geq: $start, datetime_leq: $end}) {
+                count sum { visits }
+              }
+            } }
+          }"""
+          payload = json.dumps({"query": query, "variables": {"accountTag": account, "host": host, "start": iso(start), "end": iso(end)}}).encode()
+          req = urllib.request.Request("https://api.cloudflare.com/client/v4/graphql", data=payload, headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  data = json.load(response)
+              if data.get("errors"):
+                  sys.exit("RUM query rejected; check dataset permissions")
+              records = data["data"]["viewer"]["accounts"]
+              if len(records) != 1:
+                  sys.exit("RUM response incomplete")
+              rows = records[0]["rumPageloadEventsAdaptiveGroups"]
+              seen = any(row.get("count", 0) > 0 for row in rows)
+          except Exception:
+              sys.exit("RUM API response failed")
+          print("PASS: Web Analytics query accepted")
+          print("RUM_STATUS: " + ("BROWSER_EVENTS_RECEIVED" if seen else "NO_EVENTS_YET"))
           PY
       - name: Check public site
         run: |
