@@ -1,6 +1,6 @@
 # Редакційна політика та реєстр джерел
 
-Дата: 2026-12-09. Публічний каталог: 26 позицій. 
+Дата: 2026-12-09. Каталог цієї редакції: 37 позицій (26 попередніх, 11 доданих).
 
 ## Правила допуску
 
@@ -47,3 +47,24 @@
 Реєстр відображає вибрані адреси, а не незалежну юридичну експертизу всіх прав. Повторна перевірка потрібна при зміні адреси, повідомленні правовласника або появі нової інформації.
 
 Правова основа: https://zakon.rada.gov.ua/laws/show/2811-20#Text
+
+## Доповнення 2026-12-09 — 9 конкретних релізів
+
+| Категорія | Виконавець | Назва | Платформа | Додатковий доказ |
+|---|---|---|---|---|
+| c1 | Мотор’ролла | Пригадай (Новорічна) | [Apple Music](https://music.apple.com/us/song/1096598480) | [Джерело](https://ukr.radio/news.html?newsID=65697) |
+| c1 | Ірина Федишин | Україна колядує | [Apple Music](https://music.apple.com/ge/song/1575302275) | [Джерело](https://www.pisni.org.ua/albums/504.html) |
+| c1 | MONATIK | Свято наближається | [Apple Music](https://music.apple.com/us/song/1560008172) | [Джерело](https://music.apple.com/ua/playlist/святкові-хіти/pl.6ea68024aeae49ca9e81eaac6ef929cf?l=uk) |
+| c2 | Бумбокс | Зима | [Apple Music](https://music.apple.com/us/song/1200810019) | [Джерело](https://moon.ua/ua/muzika/melomaniya.html) |
+| c2 | БЕЗ ОБМЕЖЕНЬ | Зима | [Apple Music](https://music.apple.com/us/song/1560930056) | [Джерело](https://ukr.radio/news.html?newsID=65697) |
+| c4 | Христина Соловій | Народився Бог на санях | [YouTube](https://www.youtube.com/watch?v=76EHNhdjVRk) | [Джерело](https://itc.ua/ua/articles/najtsikavishi-muzychni-relizy-grudnya-2023-roku-peter-gabriel-children-of-bodom-hrystyna-solovij-ta-inshi/) |
+| c4 | KALUSH Orchestra | Shchedrivka (Spotify Singles Holiday) | [Spotify](https://open.spotify.com/intl-pt/track/2ScUNIrBDPOR1bj36Z7QjC) | [Джерело](https://www.newsroom.spotify.com/2022-11-16/kick-off-the-festive-season-with-our-joy-filled-holiday-spotify-singles/) |
+| c4 | NAZVA | Сіґеле-міґеле | [Apple Music](https://music.apple.com/ae/song/1692194049) | [Джерело](https://open.spotify.com/playlist/2uxsuy1BGW0iqJ2nQZJu77) |
+| c5 | Христина Соловій | Різдвянії сни (EP) | [Qobuz](https://www.qobuz.com/us-en/album/-/kyj7b3uok0adb) | [Джерело](https://music.apple.com/us/album/різдвянії-сни-ep/1719983092) |
+
+Прямі сторінки релізів перевірено через пошук/метадані; українська територіальна доступність усіх посилань не встановлена. Qobuz EP: чотири треки, label Khrystyna Soloviy; Spotify KALUSH: ℗ 2022 ENKO. Не трактувати доступність як гарантію всіх прав. Старий каталог зберігається в історії. Наступна хвиля: Скрябін, Тартак, Антитіла, Фіолет, MamaRika; потрібні прямі релізи.
+
+## Зимові релізи: 2 перевірені доповнення
+
+- PANCHYSHYN — «Згадуй мене»: [Spotify](https://open.spotify.com/album/33hGAZ4kkH0BeOJEUoz3Lw), [дистриб’ютор](https://id.ffm.to/zhaduy_mene), [метадані релізу](https://music.amazon.com/albums/B0HRFSP3QK).
+- Юля Юріна — «Святий вечір»: [Spotify](https://open.spotify.com/album/1oD16x3JpfsifsPiDdW56v), [Amazon Music](https://music.amazon.com/albums/B0HQK4MQZG), [інтерв’ю Радіо Промінь](https://www.ukr.radio/news.html?newsID=112422).
