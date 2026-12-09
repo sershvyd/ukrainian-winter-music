@@ -12,7 +12,7 @@ import webbrowser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-DEFAULT = "ukrainian-winter-music.shvydiukadv.workers.dev"
+DEFAULT = "ukrainian-winter-music.zvuchyt-ukr.workers.dev"
 QUERY = """query WebAnalytics($accountTag: string!, $host: string!, $start: Time!, $end: Time!) {
   viewer { accounts(filter: {accountTag: $accountTag}) {
     rumPageloadEventsAdaptiveGroups(limit: 1, filter: {requestHost: $host, datetime_geq: $start, datetime_leq: $end}) {

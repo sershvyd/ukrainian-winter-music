@@ -78,7 +78,7 @@ jobs:
           except (KeyError, TypeError, AssertionError):
               sys.exit("Analytics response incomplete")
           print("PASS: Workers Analytics API read query accepted; traffic counts withheld from public logs")
-          host = "ukrainian-winter-music.shvydiukadv.workers.dev"
+          host = "ukrainian-winter-music.zvuchyt-ukr.workers.dev"
           import subprocess
           live_ok = False
           try:
@@ -116,5 +116,5 @@ jobs:
           PY
       - name: Check public site
         run: |
-          curl --silent --show-error --fail --max-time 15 --output /dev/null https://ukrainian-winter-music.shvydiukadv.workers.dev/
+          curl --silent --show-error --fail --max-time 15 --output /dev/null https://ukrainian-winter-music.zvuchyt-ukr.workers.dev/
           echo "PASS: public website responded successfully"
