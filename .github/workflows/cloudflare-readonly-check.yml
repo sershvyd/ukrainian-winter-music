@@ -79,14 +79,15 @@ jobs:
               sys.exit("Analytics response incomplete")
           print("PASS: Workers Analytics API read query accepted; traffic counts withheld from public logs")
           host = "ukrainian-winter-music.shvydiukadv.workers.dev"
+          import subprocess
+          live_ok = False
           try:
-              with urllib.request.urlopen("https://" + host + "/", timeout=15) as response:
-                  html = response.read(250000).decode("utf-8")
-              if "https://static.cloudflareinsights.com/beacon.min.js" not in html or "7de83b8b870a4cdc9b0c8601578b0f4c" not in html:
-                  sys.exit("LIVE_BEACON_NOT_FOUND")
-              print("PASS: correct Web Analytics beacon is present on live website")
+              response = subprocess.run(["curl", "--silent", "--show-error", "--location", "--max-time", "15", "--user-agent", "Mozilla/5.0", "--write-out", "\\n%{http_code}", "https://" + host + "/"], capture_output=True, text=True, timeout=18)
+              html, _, status = response.stdout.rpartition("\n")
+              live_ok = response.returncode == 0 and status == "200" and "https://static.cloudflareinsights.com/beacon.min.js" in html and "7de83b8b870a4cdc9b0c8601578b0f4c" in html
+              print("LIVE_STATUS: " + ("BEACON_CONFIRMED" if live_ok else "NOT_CONFIRMED") + " HTTP " + status if status.isdigit() else "LIVE_STATUS: NOT_CONFIRMED")
           except Exception:
-              sys.exit("Live HTML check failed")
+              print("LIVE_STATUS: CONNECTION_FAILED")
           query = """query WebAnalytics($accountTag: string!, $host: string!, $start: Time!, $end: Time!) {
             viewer { accounts(filter: {accountTag: $accountTag}) {
               rumPageloadEventsAdaptiveGroups(limit: 1, filter: {requestHost: $host, datetime_geq: $start, datetime_leq: $end}) {
@@ -110,6 +111,8 @@ jobs:
               sys.exit("RUM API response failed")
           print("PASS: Web Analytics query accepted")
           print("RUM_STATUS: " + ("BROWSER_EVENTS_RECEIVED" if seen else "NO_EVENTS_YET"))
+          if not live_ok:
+              sys.exit("Live beacon check not confirmed")
           PY
       - name: Check public site
         run: |
